@@ -1,7 +1,16 @@
-package model;
+package base.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.PrimaryKeyJoinColumn;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name="SECRETARIA")
+@PrimaryKeyJoinColumn(name="id_empleado")
 public class Secretario extends Empleado{
 	
+	@Column(name ="anios_experiencia",nullable = false)
 	private int aniosExperiencia;
 	
 	public Secretario() {

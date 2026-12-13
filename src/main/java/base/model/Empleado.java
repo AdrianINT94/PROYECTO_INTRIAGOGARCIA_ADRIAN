@@ -1,14 +1,35 @@
-package model;
+package base.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Inheritance;
+import jakarta.persistence.InheritanceType;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name="EMPLEADOS")
+@Inheritance(strategy = InheritanceType.JOINED)
 public class Empleado {
-
+		@Id
+		@GeneratedValue(strategy = GenerationType.IDENTITY)
+		@Column(name = "id_empleado")
 		private Long id;
+		@Column(name ="nombre",nullable=false , length=100)
 		private String nombre;
+		@Column (name="apellidos",nullable = false,length=100)
 		private String apellidos;
+		@Column(name="telefono",length = 20)
 		private String telefono;
+		@Column (name ="nif",length =15 , unique = true)
 		private String nif;
+		@Column(name="direccion",length=200)
 		private String direccion;
+		@Column(name= "email" , length=100)
 		private String email;
+		
 		public Empleado() {
 			
 		}

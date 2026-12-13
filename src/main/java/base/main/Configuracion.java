@@ -1,9 +1,12 @@
-package main;
+package base.main;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 
+import org.springframework.stereotype.Component;
+
+@Component
 public class Configuracion {
 	
 	//Acceder a application.properties

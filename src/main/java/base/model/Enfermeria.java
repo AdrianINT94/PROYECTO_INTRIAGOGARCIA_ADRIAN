@@ -1,10 +1,21 @@
-package model;
+package base.model;
 
 import java.time.LocalDateTime;
 import java.util.Scanner;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.PrimaryKeyJoinColumn;
+import jakarta.persistence.Table;
+
+
+@Entity
+@Table(name ="ENFERMERIA")
+@PrimaryKeyJoinColumn(name ="id_empleado")
+
 public class Enfermeria extends Empleado{
 	
+	@Column(name="categoria",nullable = false,length=1)
 	private char categoria;
 	
 	

@@ -1,4 +1,4 @@
-package main;
+package base.main;
 
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -6,11 +6,13 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Scanner;
+
+import base.model.Alergia;
+import base.model.Medicamento;
+
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
-import model.Alergia;
-import model.Medicamento;
 
 
 public class Gestionalergia {

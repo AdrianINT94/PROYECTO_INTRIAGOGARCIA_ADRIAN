@@ -1,25 +1,46 @@
-package model;
+package base.model;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
 
+@Entity
+@Table(name = "PACIENTES")
 public class Paciente {
 	
+	@Id
+	@GeneratedValue(strategy =GenerationType.IDENTITY)
+	@Column(name= "id_paciente")
 	private Long id;
+	@Column(name ="nombre" , nullable = false,length=100)
 	private String nombre;
+	@Column(name="telefono",length = 20)
 	private String telefono;
+	@Column(name = "fecha_nacimiento")
 	private LocalDate fechanacimiento;
+	@Column(name="direccion",length=200)
 	private String direccion;
+	@Column(name ="nif",length=15,unique=true)
 	private String nif;
+	@Column(name = "email",length =100)
 	private String email;
-	
+	@OneToOne(mappedBy ="paciente",cascade =CascadeType.ALL)
 	private Historial historial;
+	@OneToMany(mappedBy ="paciente",cascade = CascadeType.ALL,fetch=FetchType.LAZY)
 	
 	private ArrayList <Tratamiento> tratamientos= new ArrayList<Tratamiento>(); 
 	
 	public Paciente() {
-		
 	}
 
 	public Paciente(Long id, String nombre, String telefono, LocalDate fechanacimiento, String direccion, String nif,

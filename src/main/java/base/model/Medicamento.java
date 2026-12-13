@@ -1,4 +1,4 @@
-package model;
+package base.model;
 
 import java.io.Serializable;
 

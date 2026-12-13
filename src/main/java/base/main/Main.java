@@ -1,22 +1,23 @@
-package main;
+package base.main;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-import model.Alergia;
-import model.Cita;
-import model.Historial;
-import model.Intervencion;
-import model.Medicamento;
-import model.Paciente;
-import model.Revision;
-import model.Sesion;
-import model.Tratamiento;
+import base.model.Alergia;
+import base.model.Cita;
+import base.model.Historial;
+import base.model.Intervencion;
+import base.model.Medicamento;
+import base.model.Paciente;
+import base.model.Revision;
+import base.model.Sesion;
+import base.model.Tratamiento;
 
 public class Main {
 
+	/*
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 		

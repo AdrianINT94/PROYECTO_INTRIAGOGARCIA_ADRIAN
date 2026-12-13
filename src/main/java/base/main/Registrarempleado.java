@@ -1,4 +1,4 @@
-package main;
+package base.main;
 
 import java.io.File;
 import java.io.IOException;
@@ -8,8 +8,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-import model.Cirujano;
-import model.Especialidad;
+import base.model.Cirujano;
+import base.model.Especialidad;
 
 public class Registrarempleado {
 

@@ -1,17 +1,38 @@
-package model;
+package base.model;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.PrimaryKeyJoinColumn;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+
+
+@Entity
+@Table(name = "intervenciones")
+@PrimaryKeyJoinColumn(name ="id_cita")
+@DiscriminatorValue("INTERVENCION")
 public class Intervencion extends Cita{
 	
-	
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name="id_enfermeria",nullable = false)
 	private Enfermeria enfermeria;
+	@Column(name="duracion" , nullable= false)
 	private int duracion;
+	@Column(name = "material_utilizado")
 	private String materialutilizado;
+	@Column(name = "desarrollo")
 	private String desarrollo;
+	@Column(name ="pruebas_realizadas")
 	private String pruebasRealizadas;
-	
+	@Transient
 	private ArrayList<Cirujano>listacirujanos = new ArrayList<Cirujano>(); 
 
 	public Intervencion() {

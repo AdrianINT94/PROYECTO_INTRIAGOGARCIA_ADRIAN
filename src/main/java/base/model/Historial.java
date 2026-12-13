@@ -1,13 +1,34 @@
-package model;
+package base.model;
 
 import java.util.ArrayList;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+
+
+@Entity
+@Table(name ="historiales")
 public class Historial {
-	
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name ="num_historia")
 	private Long id;
+	@Transient
 	private Long numerohistorial;
+	@Column(name ="descripcion",columnDefinition ="TEXT")
 	private String descripcion;
-	
+	@OneToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name="id_paciente",nullable = false, unique = true)
+	private Paciente paciente;
+	@Transient
 	private ArrayList<Alergia>listalergias= new ArrayList<Alergia>();
 	
 	public Historial() {
@@ -50,6 +71,15 @@ public class Historial {
 	
 	public ArrayList<Alergia> getListalergias() {
 		return listalergias;
+	}
+	
+
+	public Paciente getPaciente() {
+		return paciente;
+	}
+
+	public void setPaciente(Paciente paciente) {
+		this.paciente = paciente;
 	}
 
 	@Override

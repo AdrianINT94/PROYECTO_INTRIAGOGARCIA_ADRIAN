@@ -1,20 +1,24 @@
-package main;
+package base.main;
 
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 
-import model.Perfil;
-import model.Sesion;
+import org.springframework.stereotype.Component;
 
+import base.model.Perfil;
+import base.model.Sesion;
+
+
+@Component
 public class Autenticacion {
 	
 	
 	private Configuracion configuracion ;
 	
-	public Autenticacion() {
-		configuracion = new Configuracion();
+	public Autenticacion(Configuracion configuracion) {
+		this.configuracion = configuracion;
 		
 	}
 	
