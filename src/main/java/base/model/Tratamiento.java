@@ -23,7 +23,7 @@ public class Tratamiento {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name ="id_tratamiento")
 	private Long id;
-	@Column(name ="nombre,nullable = false,length=150")
+	@Column(name ="nombre",nullable = false,length=150)
 	private String nombre;
 	@Column(name="fecha_inicio")
 	private LocalDate fechainicio;
@@ -33,7 +33,7 @@ public class Tratamiento {
 	private boolean consentimiento = false;
 	
 	@ManyToOne (fetch = FetchType.LAZY)
-	@JoinColumn (name ="id_paciente")
+	@JoinColumn (name ="id_paciente" ,nullable = false)
 	private Paciente paciente;
 	
 	@OneToMany(mappedBy ="tratamiento",cascade = CascadeType.ALL,fetch = FetchType.LAZY)

@@ -1,8 +1,6 @@
 package base.model;
 
 import java.time.LocalDateTime;
-import java.util.Scanner;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.PrimaryKeyJoinColumn;
@@ -55,30 +53,8 @@ public class Enfermeria extends Empleado{
 	
 	}
 	
-	public void registrarIntervencion(Scanner leer ,Tratamiento tratamiento) {
+	public void registrarIntervencion(Long id,LocalDateTime fechahora,int duracion,String material, String desarrollo,String anotacion,String pruebas,Tratamiento tratamiento) {
 			
-		System.out.println("ID de la intervencion");
-		Long id =Long.parseLong(leer.nextLine());
-		
-		System.out.println("Fecha y hora");
-		LocalDateTime fechahora =LocalDateTime.parse(leer.nextLine());
-		
-		System.out.println("Duracion en minutos");
-		int duracion = Integer.parseInt(leer.nextLine());
-		
-		System.out.println("Material utilizado");
-		String material = leer.nextLine();
-		
-		System.out.println("Desarrollo de la intervencion");
-		String desarrollo = leer.nextLine();
-		
-		System.out.println("Anotacion");
-		String anotacion = leer.nextLine();
-		
-		System.out.println("Pruebas realizadas");
-		String pruebas = leer.nextLine();
-			
-		
 		Intervencion intervencion = new Intervencion(id,fechahora,duracion,anotacion,this,material,desarrollo,pruebas);
 		tratamiento.añadircita(intervencion);
 	}

@@ -8,7 +8,8 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Controller;
 
 import base.config.StageManager;
-import base.main.Autenticacion;
+
+import base.service.AutenticacionService;
 import base.model.Perfil;
 import base.model.Sesion;
 import base.view.FxmlView;
@@ -33,7 +34,7 @@ public class LoginController implements Initializable{
 	
 	
 	@Autowired
-	private Autenticacion autenticacion;
+	private AutenticacionService autenticacion;
 	
 	@Lazy
 	@Autowired
@@ -82,6 +83,11 @@ public class LoginController implements Initializable{
 		case enfermeria:
 			stageManager.switchScene(FxmlView.ENFERMERIA);
 			break;
+			
+		case cirujano:
+			stageManager.switchScene(FxmlView.CIRUJANO);
+			break;	
+			
 		case invitado:
 			stageManager.switchScene(FxmlView.INVITADO);
 			break;	

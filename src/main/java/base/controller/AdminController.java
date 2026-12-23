@@ -20,5 +20,28 @@ public class AdminController {
 	@FXML
 	private void  logout(ActionEvent event ) {
 		stageManager.switchScene(FxmlView.LOGIN);
+		
+	}
+		
+	@FXML
+	private void abrirAlergias (ActionEvent event) {
+		stageManager.switchScene(FxmlView.ALERGIA);
+	
+	}
+	@FXML
+	private void abrirEmpleados(ActionEvent event) {
+		stageManager.switchScene(FxmlView.EMPLEADO);
 	}
 }
+	/*
+	@FXML
+	private void abrirPacientes(ActionEvent event) {
+		stageManager.switchScene(FxmlView.);
+	}
+	
+	@FXML
+	private void abrirConfiguracion(ActionEvent event){
+		stageManager.switchScene(FxmlView.);
+	}
+}
+*/

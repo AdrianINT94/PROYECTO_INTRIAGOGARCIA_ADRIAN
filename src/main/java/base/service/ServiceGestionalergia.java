@@ -1,11 +1,13 @@
-package base.main;
+package base.service;
 
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
-import java.util.Scanner;
+import java.util.List;
+
+import org.springframework.stereotype.Service;
 
 import base.model.Alergia;
 import base.model.Medicamento;
@@ -14,21 +16,24 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 
+@Service
+public class ServiceGestionalergia {
 
-public class Gestionalergia {
-
-	public void leerAlergias() {
+	public List<Alergia> leerAlergias() {
 		File carpeta = new File ("src/main/resources/Alergia/");
 		File[] archivos = carpeta.listFiles();
 		
-		if(archivos == null) {
-			System.out.println("No se encuentra la carpeta Alergia");
-			return;
-		}
 		
 		ArrayList<Alergia> listaAlergias = new ArrayList<Alergia>();
-	
+		if(archivos == null) {
+			System.out.println("No se encuentra la carpeta Alergia");
+			return listaAlergias;
+		}
+
 		for(File archivo :archivos) {
+			if(!archivo.isFile() || !archivo.getName().endsWith(".dat")) {
+				continue;
+			}
 			try {
 				FileInputStream fichero = new FileInputStream (archivo);
 				ObjectInputStream entrada = new ObjectInputStream(fichero);
@@ -38,8 +43,9 @@ public class Gestionalergia {
 				entrada.close();
 				
 			}catch(Exception e) {
-				System.out.println("Erro al leer");
+				System.out.println("Error al leer");
 			}
+			
 		}
 	//ordena la lista y las compara por ID
 		Collections.sort(listaAlergias,new Comparator<Alergia>() {
@@ -47,14 +53,13 @@ public class Gestionalergia {
 		public int compare(Alergia a1,Alergia a2) {
 			return a1.getId().compareTo(a2.getId());
 		}
+		
 });
-		for(Alergia alergia :listaAlergias) {
-			System.out.println(alergia);
-		}
+		return listaAlergias;
 		
 	}
 	//creacion de la alergia  junto con el medicamento
-		public void CrearAlergia() {
+		public void CrearAlergia(String nombreAlergia,String nombremedicamento,String principio,int dosis) {
 			
 			File carpeta = new File("src/main/resources/Alergia");
 			File[] archivos = carpeta.listFiles();
@@ -68,38 +73,12 @@ public class Gestionalergia {
 				}
 			}
 			
-			Scanner leer= new Scanner(System.in);
-			
-			System.out.println("Nombre de la alergia:");
-			String nombreAlergia = leer.nextLine();
-			
-			System.out.println("Nombre de medicamento:");
-			String nombremedicamento = leer.nextLine();
-			
-			System.out.println("Principio activo:");
-			String principio = leer.nextLine();
-			
-			System.out.println("Dosis maxima:");
-			int dosis ;
-				//validaciones 
-			try {
-				dosis = Integer.parseInt(leer.nextLine());
-			}catch(NumberFormatException e) {
-				System.out.println("la dosis debe ser un numero entero ");
-				return;
-			}
 			
 			if(nombreAlergia.isBlank() || nombremedicamento.isBlank()|| principio.isBlank() ||dosis<=0) {
 				System.out.println("Los datos no son validos");
 				return;
 			}
-			System.out.println("Quieres guardar esta alergia?(s/n)");
-			String confirmar =leer.nextLine();
 			
-			if(!confirmar.equalsIgnoreCase("s")) {
-				System.out.println("Creacion cancelada");
-				return;
-			}
 			
 			Medicamento medicamento = new Medicamento(id,nombremedicamento,principio,dosis);
 			Alergia alergia = new Alergia(id,nombreAlergia,medicamento);
@@ -119,14 +98,8 @@ public class Gestionalergia {
 		
 		}
 		
-		public void editarAlergia() {
-			Scanner leer= new Scanner (System.in);
-			
-			System.out.println("Introducir el id de la alergia para editar");
-			long id =Long.parseLong(leer.nextLine());
-			
-			
-			
+		public void editarAlergia(long id, String nombre,String  nombremedicamento,String principio,int dosis) {
+
 			try {
 				
 				File carpeta = new File("src/main/resources/Alergia");
@@ -138,38 +111,16 @@ public class Gestionalergia {
 				
 				Alergia alergia =(Alergia) entrada.readObject();
 				entrada.close();
-				
-				System.out.println("Alergia actual");
-				System.out.println(alergia);
-				
-				System.out.println("Nuevo nombre de la alergia");
-				String nombre = leer.nextLine();
-				
-				System.out.println("Nuevo medicamento");
-				String nombremedicamento = leer.nextLine();
-				
-				System.out.println("Nuevo principio activo");
-				String principio = leer.nextLine();
-				
-				System.out.println("Nueva dosis");
-				int dosis = leer.nextInt();
 				//validaciones
 				
 				if(nombre.isBlank()  || nombremedicamento.isBlank() || principio.isBlank() || dosis <=0) {
 					System.out.println("Los datos no son validos");
 					return;
 				}
-				System.out.println("Quieres guardar los cambios(s/n)");
-				String confirmar = leer.nextLine();
-				
-				if(!confirmar.equalsIgnoreCase("s")) {
-					System.out.println("Edicion cancelada");
-					return;
-				}
-
-				alergia.setNombre(nombremedicamento);
+	
+				alergia.setNombre(nombre);
 				Medicamento medicamento = alergia.getMedicamento();
-				medicamento.setNombre(nombre);
+				medicamento.setNombre(nombremedicamento);
 				medicamento.setPrincipio(principio);
 				medicamento.setDosis(dosis);
 				
