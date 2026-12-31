@@ -12,6 +12,7 @@ import base.view.FxmlView;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
 
 @Controller
 public class CirujanoController implements Initializable{
@@ -19,6 +20,11 @@ public class CirujanoController implements Initializable{
 	@Lazy
 	@Autowired
 	private StageManager stageManager;
+
+	@FXML
+	private void abrirPerfil(ActionEvent event) {
+		stageManager.switchScene(FxmlView.PERFIL);
+	}
 	
 	@FXML
 	private void logout(ActionEvent event) {

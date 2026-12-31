@@ -24,6 +24,18 @@ public class EnfermeriaController implements Initializable{
 	private void logout (ActionEvent event) {
 		stageManager.switchScene(FxmlView.LOGIN);
 	}
+	@FXML
+	private void abrirAlergias(ActionEvent event) {
+		stageManager.switchScene(FxmlView.ALERGIA);
+	}
+	@FXML
+	private void abrirPacientes(ActionEvent event) {
+		stageManager.switchScene(FxmlView.PACIENTE);
+	}
+	@FXML
+	private void abrirInformes(ActionEvent event) {
+		stageManager.switchScene(FxmlView.INFORME);
+	}
 	
 	@Override
 	public void initialize(URL location,ResourceBundle resources) {

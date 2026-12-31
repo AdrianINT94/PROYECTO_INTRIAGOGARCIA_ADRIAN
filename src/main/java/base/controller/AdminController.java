@@ -32,13 +32,14 @@ public class AdminController {
 	private void abrirEmpleados(ActionEvent event) {
 		stageManager.switchScene(FxmlView.EMPLEADO);
 	}
-}
-	/*
+
+	
 	@FXML
 	private void abrirPacientes(ActionEvent event) {
-		stageManager.switchScene(FxmlView.);
+		stageManager.switchScene(FxmlView.PACIENTE);
 	}
-	
+}
+	/*
 	@FXML
 	private void abrirConfiguracion(ActionEvent event){
 		stageManager.switchScene(FxmlView.);

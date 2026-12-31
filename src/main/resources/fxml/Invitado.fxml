@@ -4,44 +4,72 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="base.controller.InvitadoController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="base.controller.InvitadoController">
    <top>
-      <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="15.0" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="15.0" BorderPane.alignment="CENTER">
          <padding>
-            <Insets top="12.0" />
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
          </padding>
          <children>
-            <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Panel de Invitado" />
-            <Button fx:id="btnLogout" mnemonicParsing="false" onAction="#logout" text="Cerrar Sesion" />
+            <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="Panel de Invitado" underline="true" />
+            <Button fx:id="btnLogin" mnemonicParsing="false" onAction="#logout" text="Cerrar Sesion" />
          </children>
       </HBox>
    </top>
    <left>
-      <VBox prefHeight="200.0" prefWidth="100.0" spacing="10.0" BorderPane.alignment="CENTER">
+      <VBox prefHeight="300.0" prefWidth="130.0" spacing="15.0" BorderPane.alignment="CENTER">
          <padding>
-            <Insets top="15.0" />
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
          </padding>
-         <children>
-            <Button mnemonicParsing="false" text="Button" />
-            <Button mnemonicParsing="false" text="Button" />
-            <Button mnemonicParsing="false" text="Button" />
-         </children>
       </VBox>
    </left>
    <center>
-      <VBox prefHeight="200.0" prefWidth="100.0" spacing="12.0" BorderPane.alignment="CENTER">
+      <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" BorderPane.alignment="CENTER">
          <padding>
-            <Insets top="20.0" />
+            <Insets bottom="25.0" left="25.0" right="25.0" top="15.0" />
          </padding>
          <children>
-            <Label text="Selecciona una opcion del menu">
-               <padding>
-                  <Insets top="20.0" />
-               </padding>
-            </Label>
+            <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="¡Bienvenido al panel de Invitado!" textAlignment="CENTER" />
+            <Label style="-fx-font-size: 14px;" text="Acceso limitado " />
+            <GridPane hgap="12.0" maxHeight="1.7976931348623157E308" vgap="12.0" VBox.vgrow="ALWAYS">
+              <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+              </columnConstraints>
+              <rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+              </rowConstraints>
+               <children>
+                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" style="-fx-background-color: #f4f6f9; -fx-border-color: #dce1e8; -fx-border-radius: 12; -fx-padding: 15; -fx-background-radius: 12;">
+                     <children>
+                        <Label style="-fx-font-weight: bold;" text="Informacion de la clinica" />
+                        <Label text="Nombre: Policlinica Huergo" textAlignment="CENTER" wrapText="true" />
+                        <Label text="Ámbito asistencial: clínica dental y quirúrgica" />
+                        <Label text="Horario: 09:00-21:00" />
+                        <Label text="Contacto: 986332211" />
+                        <Label text="Dirección: Calle Principal Nº15 " />
+                        <Label text="Correo de contacto: info@policlinicahuergo.es" />
+                        <Label text="Para citas,inicie sesion" underline="true" />
+                     </children>
+                  </VBox>
+                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" style="-fx-background-color: #f4f6f9; -fx-border-color: #dce1e8; -fx-border-radius: 12; -fx-padding: 15; -fx-background-radius: 12;" GridPane.columnIndex="1">
+                     <children>
+                        <Label prefHeight="20.0" prefWidth="130.0" style="-fx-font-weight: bold;" text="Especialidades medicas" />
+                        <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="22.0" prefWidth="272.0" text="1. Odontología. 2. Fisioterapia" textAlignment="CENTER" />
+                        <Label alignment="CENTER" contentDisplay="CENTER" text="3. Ginecología. 4. Cirugía plástica." textAlignment="CENTER" />
+                        <Label alignment="CENTER" contentDisplay="CENTER" text="5. Digestivo. 6. Cirugía pediátrica." textAlignment="CENTER" />
+                        <Label alignment="CENTER" contentDisplay="CENTER" text="7. Radiología. 8. Geriatría." textAlignment="CENTER" />
+                        <Label text="Atencion por especialista bajo cita previa" underline="true" />
+                     </children>
+                  </VBox>
+               </children>
+            </GridPane>
          </children>
       </VBox>
    </center>

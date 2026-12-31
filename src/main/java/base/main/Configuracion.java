@@ -38,7 +38,7 @@ public class Configuracion {
 			this.propiedades = propiedades;
 		}
 		
-		//añadido (mirar)
+		//añadido 
 		public String getAdminUsername() {
 			return propiedades.getProperty("admin.username");
 		}

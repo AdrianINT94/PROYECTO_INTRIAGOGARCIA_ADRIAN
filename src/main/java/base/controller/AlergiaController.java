@@ -96,7 +96,7 @@ public class AlergiaController  implements Initializable{
 		
 		@FXML
 		private void volver(ActionEvent event) {
-			stageManager.switchScene(FxmlView.ENFERMERIA);
+			stageManager.switchScene(FxmlView.ADMIN);
 		}
 		@Override
 		public void initialize(URL location,ResourceBundle resources) {

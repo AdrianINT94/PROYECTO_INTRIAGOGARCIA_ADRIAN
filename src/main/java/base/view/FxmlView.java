@@ -88,7 +88,58 @@ public enum FxmlView {
 		public String getFxmlFile() {
 			return "/fxml/Empleado.fxml";
 		}
-	};
+	},
+	PACIENTE{
+		@Override
+		public String getTitle() {
+			return getStringFromResourceBundle("paciente.title");
+		}
+		@Override
+		public String getFxmlFile() {
+			return "/fxml/Paciente.fxml";
+		}
+	},
+	CITA{
+		@Override
+		public String getTitle() {
+			return getStringFromResourceBundle("cita.title");
+		}
+		@Override
+		public String getFxmlFile() {
+			return "/fxml/Cita.fxml";
+		}
+	},
+	HISTORIAL{
+		@Override
+		public String getTitle() {
+			return getStringFromResourceBundle("historial.title");
+		}
+		@Override
+		public String getFxmlFile() {
+			return "/fxml/Historial.fxml";
+		}
+	},
+	INFORME{
+		@Override
+		public String getTitle() {
+			return getStringFromResourceBundle("informe.title");
+		}
+		@Override
+		public String getFxmlFile() {
+			return "/fxml/Informe.fxml";
+		}
+	},
+		PERFIL{
+			@Override
+			public String getTitle() {
+				return getStringFromResourceBundle("perfil.title");
+			}
+			@Override
+			public String getFxmlFile() {
+				return "/fxml/Perfil.fxml";
+			}
+		};
+	
 	
 	
 	public abstract String getTitle();

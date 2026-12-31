@@ -12,6 +12,7 @@ import base.view.FxmlView;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
 
 
 @Controller
@@ -21,13 +22,32 @@ public class SecretariadoController implements Initializable{
 	@Autowired
 	private StageManager stageManager;
 	
+	
+	@FXML
+	private Button btnpacientes;
+	
+	@FXML
+	private void abrirPacientes(ActionEvent event) {
+		stageManager.switchScene(FxmlView.PACIENTE);
+	}
+	@FXML
+	private void abrirCitas(ActionEvent event) {
+		stageManager.switchScene(FxmlView.CITA);
+	}
+	
+	@FXML
+	private void abrirHistorial(ActionEvent event) {
+		stageManager.switchScene(FxmlView.HISTORIAL);
+	}
+	
+	
 	@FXML
 	private void logout (ActionEvent event) {
-		
 			stageManager.switchScene(FxmlView.LOGIN);
 		}
-		@Override
-		public void initialize(URL location,ResourceBundle resources) {
+	
+	@Override
+	public void initialize(URL location,ResourceBundle resources) {
 			
 		
 	}
